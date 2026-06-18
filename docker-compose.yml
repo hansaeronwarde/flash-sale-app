@@ -1,0 +1,24 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --appendfsync everysec
+    ports:
+      - "6380:6379"  # host 6380: a local brew redis may already own 6379
+    volumes:
+      - redis-data:/data
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: flash
+      POSTGRES_PASSWORD: flash
+      POSTGRES_DB: flashsale
+    ports:
+      - "5433:5432"  # host 5433: a local brew postgres may already own 5432
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+volumes:
+  redis-data:
+  pg-data:

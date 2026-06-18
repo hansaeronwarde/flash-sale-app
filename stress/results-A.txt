@@ -1,0 +1,17 @@
+############ SCENARIO A — stock correctness ############
+    result_sold_out................: 9000   5152.113282/s
+    result_success.................: 1000   572.457031/s
+    http_req_duration..............: avg=33.64ms min=2.33ms med=19.58ms p(95)=49.61ms p(99)=427.39ms max=1.42s   
+    http_reqs......................: 10000  5724.570314/s
+    iterations.....................: 10000  5724.570314/s
+--- reconcile ---
+┌───────────┬────────┐
+│ (index)   │ Values │
+├───────────┼────────┤
+│ initial   │ 1000   │
+│ remaining │ 0      │
+│ sold      │ 1000   │
+│ buyers    │ 1000   │
+│ orders    │ 1000   │
+└───────────┴────────┘
+RECONCILED

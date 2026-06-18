@@ -1,0 +1,18 @@
+############ SCENARIO B — one per user ############
+    result_already_purchased.......: 2000   808.663045/s
+    result_sold_out................: 12000  4851.978273/s
+    result_success.................: 1000   404.331523/s
+    http_req_duration..............: avg=32.33ms min=2.37ms med=21.52ms p(95)=53.75ms p(99)=248.23ms max=1.52s   
+    http_reqs......................: 15000  6064.972841/s
+    iterations.....................: 15000  6064.972841/s
+--- reconcile ---
+┌───────────┬────────┐
+│ (index)   │ Values │
+├───────────┼────────┤
+│ initial   │ 1000   │
+│ remaining │ 0      │
+│ sold      │ 1000   │
+│ buyers    │ 1000   │
+│ orders    │ 1000   │
+└───────────┴────────┘
+RECONCILED
